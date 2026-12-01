@@ -11,6 +11,9 @@ import java.time.*;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     Optional<Booking> findByBookingReference(String ref);
+    List<Booking> findByCustomer_IdOrderByCreatedAtDesc(Long customerId);
+    List<Booking> findByQasai_IdOrderByCreatedAtDesc(Long qasaiId);
+    long countByBookingStatus(BookingStatus status);
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select b from Booking b where b.id = :id")
     Optional<Booking> findByIdForUpdate(@Param("id") Long id);

@@ -1,44 +1,32 @@
 # QurbaniConnect Backend – Progress Tracker
 
-Last updated: 2026-11-18. **Resume from "NEXT TASK" below.**
+Last updated: 2026-11-30. Core direct-booking marketplace MVP is implemented; see remaining production work below.
 
-## Environment limits seen so far
-The authoring sandbox had Java 21 (JRE + `jdk.compiler` module) but **no Maven, no MySQL, no Docker and no network**.
-Consequently: nothing has been built with Maven, Flyway has not run against MySQL, and **no Spring/JUnit tests have run**.
+## Environment
+Docker Desktop is available and runs Java/Maven in the build image. Host Maven and Node.js are not on `PATH`; neither is required to build/run the Docker-served frontend.
 
-## Verification actually performed
+## Verification
 | Check | Result |
 |---|---|
-| All 83 `.java` files parse with javac (syntax only) | PASS – 0 syntax errors; remaining errors are unresolved Spring/Lombok/JJWT symbols (jars unavailable) |
-| `BookingStatus` state machine (standalone compile + run, 12 legal/illegal transitions + terminal states + slot-holding set) | PASS |
-| Flyway SQL executed on MySQL 8 | NOT RUN |
-| `mvn test` / integration tests / concurrency test | NOT RUN (tests not written yet) |
-| Postman collection import | NOT CREATED yet |
+| Docker Maven package (Java 21) including unit tests | PASS |
+| `MarketplaceServiceTest` booking total/slot reservation and admin price-boundary cases | PASS |
+| Frontend JavaScript syntax check | PASS |
+| Docker app health, homepage/static assets, Swagger, public catalog/area/search endpoints | PASS |
+| Unauthenticated customer dashboard request | HTTP 401 as expected |
+| Full role-based browser end-to-end and concurrent database test | NOT RUN |
 
-## Completed
-- [x] pom.xml (Spring Boot 3.3.5, Java 21, JJWT, springdoc, Flyway, Testcontainers)
-- [x] application.yml + dev/test/prod profiles (env-var driven, no secrets)
-- [x] Dockerfile, docker-compose.yml, .env.example, .gitignore
-- [x] Flyway `V1__create_schema.sql` (21 tables incl. `refresh_tokens`), `V2__seed_reference_data.sql`
-- [x] DB-level double-booking guard: `bookings.active_availability_id` generated column + UNIQUE index
-- [x] Enums, all 20 JPA entities, 19 repositories (pessimistic-lock finders for slot/booking/qasai)
-- [x] Exceptions + `GlobalExceptionHandler`, `ApiResponse`, `PageResponse`
-- [x] Security: JWT service, filter, `SecurityConfig` (role-based URL rules, JSON 401/403, CORS), BCrypt(12), `AdminSeeder`
-- [x] Auth module: register customer/qasai, login (email or phone), rotating hashed refresh tokens, logout, forgot/reset (hashed tokens), `/me`
-- [x] Swagger/OpenAPI config with Bearer scheme
+## Implemented
+- [x] Docker Compose backend/MySQL startup, Flyway schema/reference seeds, and schema validation.
+- [x] JWT auth: customer/Qasai registration, login, refresh/logout, profile, and password reset token endpoints.
+- [x] Public catalog, city/area lookup, approved Qasai search, rates, availability, and review display.
+- [x] Customer dashboard, direct bookings with rate snapshots, cancellation, and completed-booking reviews.
+- [x] Qasai dashboard, availability creation/blocking, platform-bounded rates, and accept/reject/complete actions.
+- [x] Admin dashboard, Qasai approve/reject/suspend, booking audit, and per-category price limits.
+- [x] Role-based endpoint authorization and responsive static frontend served from Spring Boot.
+- [x] Booking transition/history, row locks, overlap checks, and schema-level active-slot uniqueness guard.
 
-## NEXT TASK (in order)
-1. **Get a build environment** (enable network for Maven Central or run locally), then `mvn -q compile` and fix any compile errors in the existing 83 files; run the app against MySQL 8 and confirm Flyway migrates (watch: CHECK + generated-column + FK rules, `Notification.read` JPQL name).
-2. Location, AnimalCategory, PriceLimit, Pricing (BigDecimal, limit validation) services + admin/public controllers
-3. FileStorage abstraction + Qasai profile / documents (MIME + extension + size validation, private dir, admin/owner download)
-4. Availability service (overlap check, block/update/delete, slot lock)
-5. Booking service: direct + admin-assisted, price snapshot, transitions via `BookingStatus`, status history, slot reserve/release with `findByIdForUpdate`
-6. Assignment (assign/reassign), Qasai accept/reject/complete, cancel
-7. Review, Notification services/controllers
-8. Customer/Qasai/Admin dashboards, admin customer/qasai/booking/review management, public search (Specification/JPQL + pagination)
-9. Unit tests (Mockito) + integration tests (Testcontainers MySQL) incl. concurrent double-booking test
-10. Postman collection + environment (valid JSON, scripts, e2e order), README execution order
-11. docs/api-documentation.md, final completion report
-
-## Not started (counts against acceptance criteria)
-Everything under "NEXT TASK" 2–11. Acceptance criteria are **not yet met**.
+## Remaining work / boundaries
+- Payment processing and admin-assisted estimate/assignment workflows are not implemented.
+- Qasai verification document upload/private storage, notification inbox, and password-reset email delivery are not integrated.
+- Add Testcontainers concurrency/integration coverage, authenticated browser end-to-end tests, and a Postman collection.
+- Review production deployment settings, rate limiting, operational logging, and secret rotation before exposing the service publicly.

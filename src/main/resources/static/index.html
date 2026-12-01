@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f1">
+  <meta name="description" content="Sign in or create your QurbaniConnect account.">
+  <title>QurbaniConnect — Your account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="QurbaniConnect home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 35 12v16L20 36.5 5 28V12L20 3.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M25.7 12.2a9.1 9.1 0 1 0 2.1 15.1 8 8 0 0 1-2.1-15.1Z" fill="currentColor"/><path d="m18.7 20.1 2.1 2.1 4.7-5" stroke="#F6F7F1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">Qurbani<span>Connect</span></span>
+      </a>
+      <div class="topbar-status"><span class="status-dot" id="connection-dot"></span><span id="connection-label">Connecting securely</span></div>
+    </header>
+
+    <main class="auth-layout" id="auth-layout">
+      <aside class="story-panel" aria-label="About QurbaniConnect">
+        <div class="story-pattern" aria-hidden="true"></div>
+        <div class="story-content">
+          <div class="story-label"><span class="story-label-line"></span> BUILT AROUND TRUST</div>
+          <div class="story-copy">
+            <p class="story-kicker">A GOOD PLACE TO BEGIN</p>
+            <h1>Make room<br>for what <em>matters.</em></h1>
+            <p class="story-description">A simple, thoughtful way to manage your QurbaniConnect account and get ready for the season.</p>
+          </div>
+          <div class="story-art" aria-hidden="true">
+            <div class="art-sun"></div>
+            <div class="art-arch"><div class="art-arch-inner"></div></div>
+            <div class="art-ground"></div>
+            <div class="art-stem stem-one"></div><div class="art-stem stem-two"></div>
+            <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-leaf leaf-three"></div>
+            <div class="art-card"><span class="art-check">✓</span><span><strong>Here for your journey</strong><small>One account. A more personal experience.</small></span></div>
+          </div>
+          <div class="story-footer"><span>CARE, COMMUNITY, CONNECTION</span><span class="story-footer-mark">QC · PK</span></div>
+        </div>
+      </aside>
+
+      <section class="account-panel" aria-labelledby="panel-title">
+        <div class="account-inner">
+          <div class="welcome-heading">
+            <p class="eyebrow" id="panel-eyebrow">YOUR ACCOUNT, YOUR WAY</p>
+            <h2 id="panel-title">Welcome back</h2>
+            <p class="heading-description" id="panel-description">Sign in to continue to your account.</p>
+          </div>
+
+          <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Account access">
+            <button class="mode-button is-active" type="button" data-view="login" role="tab" aria-selected="true">Sign in</button>
+            <button class="mode-button" type="button" data-view="register" role="tab" aria-selected="false">Create account</button>
+          </div>
+
+          <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+          <section class="auth-view" id="login-view" aria-label="Sign in">
+            <form id="login-form" class="form-stack">
+              <label class="field"><span>Email or mobile number</span><input name="identifier" type="text" autocomplete="username" placeholder="you@example.com or 03XXXXXXXXX" required maxlength="160"></label>
+              <label class="field"><span>Password</span><span class="password-wrap"><input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password">Show</button></span></label>
+              <div class="form-between"><span class="secure-note"><span class="tiny-lock" aria-hidden="true">⌑</span> Your account is protected</span><button class="text-button" type="button" data-view="forgot">Forgot password?</button></div>
+              <button class="primary-button" type="submit"><span>Sign in</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            </form>
+            <p class="form-footnote">New to QurbaniConnect? <button class="inline-button" type="button" data-view="register">Create an account</button></p>
+          </section>
+
+          <section class="auth-view" id="register-view" aria-label="Create an account" hidden>
+            <div class="role-picker" role="group" aria-label="Choose account type">
+              <button class="role-option is-selected" type="button" data-role="customer"><span class="role-icon" aria-hidden="true">◌</span><span><strong>Customer</strong><small>Find your next step</small></span><span class="role-radio" aria-hidden="true"></span></button>
+              <button class="role-option" type="button" data-role="qasai"><span class="role-icon qasai-icon" aria-hidden="true">✳</span><span><strong>Qasai</strong><small>Offer your service</small></span><span class="role-radio" aria-hidden="true"></span></button>
+            </div>
+            <form id="register-form" class="form-stack">
+              <label class="field"><span>Full name</span><input name="fullName" type="text" autocomplete="name" placeholder="Your full name" required maxlength="120"></label>
+              <div class="field-row">
+                <label class="field"><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="160"></label>
+                <label class="field"><span>Mobile number</span><input name="phoneNumber" type="tel" autocomplete="tel" inputmode="tel" placeholder="03001234567" pattern="(03[0-9]{9}|\+923[0-9]{9})" required></label>
+              </div>
+              <label class="field"><span>Password</span><span class="password-wrap"><input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" maxlength="64" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,64}" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password">Show</button></span><small class="field-hint">Use 8–64 characters with at least one letter and one number.</small></label>
+              <div class="field-row">
+                <label class="field"><span>City <span class="required-mark" data-qasai-only hidden>*</span><small data-customer-only> (optional)</small></span><select name="cityId" data-city-id><option value="">Choose a city</option></select></label>
+                <label class="field"><span>Area <small>(optional)</small></span><select name="areaId" data-registration-area disabled><option value="">Choose a city first</option></select></label>
+              </div>
+              <p class="field-hint location-hint">Choose your service city and area from the list. Customer location can be added later.</p>
+              <div class="qasai-fields" data-qasai-only hidden>
+                <div class="field-row">
+                  <label class="field"><span>CNIC number</span><input name="cnicNumber" type="text" inputmode="numeric" placeholder="12345-1234567-1" pattern="[0-9]{5}-?[0-9]{7}-?[0-9]" maxlength="15" data-qasai-required></label>
+                  <label class="field"><span>Experience (years)</span><input name="yearsOfExperience" type="number" min="0" max="80" step="1" placeholder="0" data-qasai-required></label>
+                </div>
+                <label class="field"><span>About your service <small>(optional)</small></span><textarea name="professionalDescription" rows="3" maxlength="1000" placeholder="Share a little about your experience"></textarea></label>
+                <p class="qasai-note"><span aria-hidden="true">✳</span> Qasai accounts begin as pending and need admin verification.</p>
+              </div>
+              <div class="customer-fields" data-customer-only>
+                <label class="field"><span>Address <small>(optional)</small></span><textarea name="completeAddress" rows="2" maxlength="300" placeholder="Street, neighbourhood, or landmark"></textarea></label>
+              </div>
+              <button class="primary-button" type="submit"><span>Create account</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            </form>
+            <p class="form-footnote">Already have an account? <button class="inline-button" type="button" data-view="login">Sign in</button></p>
+          </section>
+
+          <section class="auth-view" id="forgot-view" aria-label="Request a password reset" hidden>
+            <div class="subview-icon" aria-hidden="true">↗</div>
+            <p class="subview-copy">Enter the email address or mobile number linked to your account. We’ll show a confirmation either way.</p>
+            <form id="forgot-form" class="form-stack">
+              <label class="field"><span>Email or mobile number</span><input name="identifier" type="text" autocomplete="username" placeholder="you@example.com or 03XXXXXXXXX" required maxlength="160"></label>
+              <button class="primary-button" type="submit"><span>Request reset</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            </form>
+            <div class="form-between back-row"><button class="text-button" type="button" data-view="login">← Back to sign in</button><button class="text-button" type="button" data-view="reset">I have a reset token</button></div>
+          </section>
+
+          <section class="auth-view" id="reset-view" aria-label="Set a new password" hidden>
+            <div class="subview-icon" aria-hidden="true">✳</div>
+            <p class="subview-copy">Paste the one-time reset token and choose a new password for your account.</p>
+            <form id="reset-form" class="form-stack">
+              <label class="field"><span>Reset token</span><input name="token" type="text" autocomplete="one-time-code" placeholder="Paste your reset token" required></label>
+              <label class="field"><span>New password</span><span class="password-wrap"><input name="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" maxlength="64" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,64}" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password">Show</button></span><small class="field-hint">Use 8–64 characters with at least one letter and one number.</small></label>
+              <label class="field"><span>Confirm new password</span><input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter it once more" required></label>
+              <button class="primary-button" type="submit"><span>Set new password</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            </form>
+            <p class="form-footnote"><button class="inline-button" type="button" data-view="login">← Back to sign in</button></p>
+          </section>
+
+          <section class="auth-view dashboard-view" id="dashboard-view" aria-label="Workspace" hidden>
+            <header class="dashboard-header">
+              <div class="profile-welcome">
+                <div class="avatar" id="profile-avatar">Q</div>
+                <div><p class="eyebrow" id="profile-role">YOUR QURBANICONNECT ACCOUNT</p><h3 id="profile-name">Welcome</h3><p class="profile-email" id="profile-email"></p></div>
+              </div>
+              <div class="dashboard-user-actions">
+                <button class="secondary-button" id="refresh-session" type="button">Refresh session</button>
+                <button class="secondary-button" id="logout-button" type="button">Sign out</button>
+              </div>
+            </header>
+            <nav class="dashboard-nav" id="dashboard-nav" aria-label="Dashboard sections"></nav>
+            <div class="dashboard-content" id="dashboard-content" aria-live="polite"></div>
+            <p class="session-note">Your session is stored only for this browser tab.</p>
+          </section>
+
+          <footer class="panel-footer"><span>© QurbaniConnect</span><span><i></i> A secure account experience</span></footer>
+        </div>
+      </section>
+    </main>
+    <div class="page-bottom"><span>Made for a more connected Qurbani season</span><span>PK · 2026</span></div>
+  </div>
+</body>
+</html>

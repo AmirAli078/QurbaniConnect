@@ -15,6 +15,8 @@ public interface QasaiAvailabilityRepository extends JpaRepository<QasaiAvailabi
     Optional<QasaiAvailability> findByIdForUpdate(@Param("id") Long id);
 
     List<QasaiAvailability> findByQasai_IdOrderByAvailableDateAscStartTimeAsc(Long qasaiId);
+    List<QasaiAvailability> findByQasai_IdAndSlotStatusAndAvailableDateGreaterThanEqualOrderByAvailableDateAscStartTimeAsc(
+            Long qasaiId, SlotStatus status, LocalDate date);
 
     /** Overlap test: existing.start < newEnd AND existing.end > newStart (excluding one slot when updating). */
     @Query("select count(a) > 0 from QasaiAvailability a where a.qasai.id = :qasaiId and a.availableDate = :date " +

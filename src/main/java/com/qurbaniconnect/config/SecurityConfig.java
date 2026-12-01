@@ -77,14 +77,14 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/v1/auth/register/**", "/api/v1/auth/login", "/api/v1/auth/refresh-token",
                         "/api/v1/auth/forgot-password", "/api/v1/auth/reset-password").permitAll()
+                .requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/favicon.ico").permitAll()
                 .requestMatchers("/api/v1/public/**").permitAll()
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                 .requestMatchers("/api/v1/admin/**").hasAuthority("ROLE_ADMIN")
                 .requestMatchers("/api/v1/qasai/**").hasAuthority("ROLE_QASAI")
                 .requestMatchers("/api/v1/customers/**").hasAuthority("ROLE_CUSTOMER")
-                .requestMatchers("/api/v1/bookings/direct", "/api/v1/bookings/admin-assisted", "/api/v1/bookings/my-bookings")
-                    .hasAuthority("ROLE_CUSTOMER")
+                .requestMatchers("/api/v1/bookings/**").hasAuthority("ROLE_CUSTOMER")
                 .requestMatchers("/api/v1/reviews/**").hasAuthority("ROLE_CUSTOMER")
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e
